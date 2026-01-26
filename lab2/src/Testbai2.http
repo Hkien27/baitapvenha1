@@ -1,0 +1,32 @@
+### 1. Lấy danh sách tất cả sách
+GET http://localhost:8080/api/books
+
+### 2. Thêm một cuốn sách mới
+POST http://localhost:8080/api/books
+Content-Type: application/json
+
+{
+  "id": 3,
+  "title": "Trang Quynh",
+  "author": "Tô Hoài",
+  "price": 50.0
+}
+
+
+
+### 3. Lấy thông tin sách vừa thêm (ID = 3)
+GET http://localhost:8080/api/books/3
+
+### 4. Cập nhật sách (Sửa giá tiền)
+PUT http://localhost:8080/api/books/3
+Content-Type: application/json
+
+{
+  "id": 3,
+  "title": "Trang Quynh (Tái bản)",
+  "author": "Tô Hoài",
+  "price": 99.0
+}
+
+### 5. Xóa sách
+DELETE http://localhost:8080/api/books/3
