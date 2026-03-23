@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="700" rx="40" fill="url(#bg)"/>
+  <rect x="316" y="66" width="268" height="548" rx="52" fill="#0f172a"/>
+  <rect x="336" y="86" width="228" height="508" rx="36" fill="url(#screen)"/>
+  <circle cx="450" cy="116" r="8" fill="#e2e8f0"/>
+  <path d="M336 408c30-68 84-118 136-118 46 0 78 14 92 44v260H336z" fill="#38bdf8" opacity="0.38"/>
+  <circle cx="450" cy="186" r="18" fill="#e0f2fe"/>
+  <rect x="382" y="206" width="136" height="94" rx="24" fill="#60a5fa" opacity="0.7"/>
+  <text x="76" y="108" fill="#0f172a" font-size="46" font-family="Georgia, serif" font-weight="700">Samsung Galaxy S24</text>
+  <text x="76" y="160" fill="#475569" font-size="26" font-family="Georgia, serif">Clean display, cool blue highlights, premium look</text>
+</svg>

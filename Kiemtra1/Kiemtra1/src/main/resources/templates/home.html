@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Product List</title>
+    <style>
+        :root {
+            --bg: #f7f0e7;
+            --paper: rgba(255, 251, 246, 0.9);
+            --card: #fffdf9;
+            --card-strong: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #b45309;
+            --accent-dark: #92400e;
+            --accent-soft: rgba(180, 83, 9, 0.12);
+            --line: rgba(146, 64, 14, 0.16);
+            --shadow: 0 24px 60px rgba(120, 53, 15, 0.14);
+            --shadow-soft: 0 14px 30px rgba(120, 53, 15, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(180, 83, 9, 0.14), transparent 24%),
+                radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.16), transparent 22%),
+                linear-gradient(180deg, #fffaf3 0%, var(--bg) 100%);
+        }
+
+        .page {
+            width: min(1240px, calc(100% - 32px));
+            margin: 28px auto 42px;
+        }
+
+        .panel {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .auth-state {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .auth-pill {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+
+        .hero-copy {
+            position: relative;
+            overflow: hidden;
+            padding: 34px;
+            min-height: 280px;
+            background:
+                linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 245, 234, 0.88)),
+                radial-gradient(circle at top right, rgba(180, 83, 9, 0.12), transparent 32%);
+        }
+
+        .hero-copy::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            bottom: -90px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(180, 83, 9, 0.18) 0%, transparent 70%);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 18px 0 14px;
+            max-width: 760px;
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 0.95;
+        }
+
+        .hero-copy p {
+            max-width: 670px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            min-width: 140px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(146, 64, 14, 0.12);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 24px;
+            color: var(--accent-dark);
+        }
+
+        .hero-stat span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-title {
+            margin: 0 0 16px;
+            font-size: 24px;
+        }
+
+        .metric {
+            padding: 14px;
+            border-radius: 18px;
+            background: var(--card-strong);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 24px;
+            color: var(--accent-dark);
+        }
+
+        .metric span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cart-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: var(--accent-dark);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 14px 28px rgba(146, 64, 14, 0.2);
+        }
+
+        .secondary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid var(--line);
+        }
+
+        .logout-form {
+            display: inline-flex;
+        }
+
+        .logout-btn {
+            min-height: 46px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--accent-dark);
+            border: 1px solid var(--line);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        .product-media img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .controls {
+            padding: 26px;
+            margin-bottom: 26px;
+            background: rgba(255, 252, 247, 0.92);
+        }
+
+        .controls-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: end;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .controls-copy p {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            min-height: 48px;
+            padding: 0 14px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            font: inherit;
+        }
+
+        input,
+        select {
+            background: var(--card-strong);
+        }
+
+        button {
+            background: linear-gradient(180deg, #c26d17, var(--accent));
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 24px rgba(180, 83, 9, 0.22);
+        }
+
+        .sub-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .page-indicator {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-weight: 700;
+        }
+
+        .ghost-link {
+            color: var(--accent-dark);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 36px rgba(120, 53, 15, 0.16);
+        }
+
+        .product-media {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .product-media img {
+            height: 100%;
+        }
+
+        .product-badge {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(8px);
+            color: var(--accent-dark);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .product-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .product-body h3 {
+            margin: 0;
+            font-size: 26px;
+            line-height: 1.1;
+        }
+
+        .desc {
+            margin: 0;
+            min-height: 82px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .product-footer {
+            display: block;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-dark);
+            text-align: left;
+        }
+
+        .qty-form {
+            display: grid;
+            grid-template-columns: 92px 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .qty-form input {
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .pagination a,
+        .pagination span {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .pagination a,
+        .pagination .disabled,
+        .pagination .current {
+            min-width: 120px;
+            padding: 12px 16px;
+            text-align: center;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.84);
+        }
+
+        .pagination .current {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            color: #fff;
+        }
+
+        .empty {
+            padding: 38px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 980px) {
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .page {
+                width: min(100%, calc(100% - 20px));
+                margin-top: 14px;
+            }
+
+            .hero-copy,
+            .controls {
+                padding: 20px;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <section class="panel hero-copy">
+        <div class="topbar">
+            <div class="auth-state">
+                <span class="auth-pill" sec:authorize="isAuthenticated()" th:text="|Xin chao, ${#authentication.name}|">Xin chao</span>
+                <span class="auth-pill" sec:authorize="hasRole('ADMIN')">Role: ADMIN</span>
+                <span class="auth-pill" sec:authorize="hasRole('USER') and !hasRole('ADMIN')">Role: USER</span>
+                <span class="auth-pill" sec:authorize="isAnonymous()">Khach</span>
+            </div>
+            <div class="auth-state">
+                <a class="secondary-link" sec:authorize="isAnonymous()" th:href="@{/login}">Dang nhap</a>
+                <form class="logout-form" sec:authorize="isAuthenticated()" method="post" th:action="@{/logout}">
+                    <button class="logout-btn" type="submit">Dang xuat</button>
+                </form>
+            </div>
+        </div>
+        <span class="eyebrow">Product Catalog</span>
+        <h1>Danh sách sản phẩm </h1>
+        <p>Trang Home da duoc to chuc lai de viec tim kiem, loc, sap xep, phan trang va them vao gio hang dien ra nhanh hon, de nhin hon va de thao tac tren ca desktop lan mobile.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong th:text="${totalPages}">1</strong>
+                <span>So trang hien co</span>
+            </div>
+            <div class="hero-stat">
+                <strong th:text="${cartCount}">0</strong>
+                <span>San pham trong gio</span>
+            </div>
+            <div class="hero-stat">
+                <strong th:text="${selectedCategoryId != null ? '1' : 'All'}">All</strong>
+                <span>Bo loc category</span>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <a class="cart-link" sec:authorize="isAuthenticated()" th:href="@{/cart}" th:text="|Mo gio hang (${cartCount})|">Mo gio hang</a>
+            <a class="cart-link" sec:authorize="isAnonymous()" th:href="@{/login}">Dang nhap de mo gio hang</a>
+            <a class="secondary-link" th:href="@{/home}">Xem tat ca san pham</a>
+            <a class="secondary-link" sec:authorize="isAnonymous()" th:href="@{/login}">Dang nhap de mua hang</a>
+        </div>
+    </section>
+
+    <section class="panel controls">
+        <div th:if="${message}" class="message" th:text="${message}">Da them san pham vao gio hang.</div>
+
+        <div class="controls-top">
+            <div class="controls-copy">
+                <h2 class="section-title">Tim kiem, loc va sap xep</h2>
+                <p></p>
+            </div>
+            <div class="page-indicator" th:text="|Trang ${currentPage + 1} / ${totalPages}|">Trang 1 / 1</div>
+        </div>
+
+        <form method="get" th:action="@{/home}">
+            <div class="toolbar">
+                <div>
+                    <label for="keyword">Keyword</label>
+                    <input id="keyword" type="text" name="keyword" th:value="${keyword}" placeholder="Nhap ten san pham">
+                </div>
+                <div>
+                    <label for="categoryId">Category</label>
+                    <select id="categoryId" name="categoryId">
+                        <option value="">Tat ca category</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}"
+                                th:selected="${selectedCategoryId != null and selectedCategoryId == category.id}">
+                        </option>
+                    </select>
+                </div>
+                <div>
+                    <label for="sort">Sort</label>
+                    <select id="sort" name="sort">
+                        <option value="default" th:selected="${sort == 'default'}">Mac dinh</option>
+                        <option value="price_asc" th:selected="${sort == 'price_asc'}">Gia tang dan</option>
+                        <option value="price_desc" th:selected="${sort == 'price_desc'}">Gia giam dan</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit">Ap dung bo loc</button>
+                </div>
+            </div>
+
+            <div class="sub-actions">
+                <span class="ghost-link" th:text="|Dang hien thi page ${currentPage + 1}|">Dang hien thi</span>
+                <a class="ghost-link" th:href="@{/home}">Xoa bo loc</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="products" th:if="${!#lists.isEmpty(products)}">
+        <article class="panel product-card" th:each="product : ${products}">
+            <div class="product-media">
+                <img th:src="${@productImageService.resolveImage(product.name, product.image)}" th:alt="${product.name}" onerror="this.onerror=null;this.src='/images/product-placeholder.svg';">
+            </div>
+
+            <div class="product-body">
+                <h3 th:text="${product.name}">Product name</h3>
+                <p class="desc" th:text="${product.description}">Description</p>
+
+                <div class="product-footer">
+                    <div class="price" th:text="|${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} VND|">0 VND</div>
+                </div>
+
+                <form class="qty-form" method="post" th:action="@{/cart/add}" sec:authorize="isAuthenticated()">
+                    <input type="hidden" name="productId" th:value="${product.id}">
+                    <input type="number" name="quantity" min="1" value="1">
+                    <button type="submit">Add to Cart</button>
+                </form>
+                <a class="secondary-link" sec:authorize="isAnonymous()" th:href="@{/login}">Dang nhap de them gio</a>
+            </div>
+        </article>
+    </section>
+
+    <div class="panel empty" th:if="${#lists.isEmpty(products)}">
+        Khong tim thay san pham phu hop voi bo loc hien tai.
+    </div>
+
+    <nav class="pagination">
+        <a th:if="${hasPrevious}"
+           th:href="@{/home(page=${currentPage - 1}, keyword=${keyword}, categoryId=${selectedCategoryId}, sort=${sort})}">
+            Previous
+        </a>
+        <span class="disabled" th:unless="${hasPrevious}">Previous</span>
+        <span class="current" th:text="|Page ${currentPage + 1}|">Page 1</span>
+        <a th:if="${hasNext}"
+           th:href="@{/home(page=${currentPage + 1}, keyword=${keyword}, categoryId=${selectedCategoryId}, sort=${sort})}">
+            Next
+        </a>
+        <span class="disabled" th:unless="${hasNext}">Next</span>
+    </nav>
+</div>
+</body>
+</html>

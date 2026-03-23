@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <rect width="900" height="700" rx="40" fill="#eff6ff"/>
+  <rect x="330" y="176" width="240" height="292" rx="42" fill="#1d4ed8"/>
+  <rect x="392" y="98" width="22" height="78" rx="10" fill="#94a3b8"/>
+  <rect x="486" y="98" width="22" height="78" rx="10" fill="#94a3b8"/>
+  <rect x="386" y="254" width="128" height="100" rx="22" fill="#dbeafe"/>
+  <rect x="420" y="284" width="22" height="42" rx="8" fill="#1d4ed8"/>
+  <rect x="458" y="284" width="22" height="42" rx="8" fill="#1d4ed8"/>
+  <text x="82" y="108" fill="#1e3a8a" font-size="46" font-family="Georgia, serif" font-weight="700">Anker 65W Charger</text>
+  <text x="82" y="160" fill="#475569" font-size="26" font-family="Georgia, serif">Bold charger block with visible prongs and ports</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <rect width="900" height="700" rx="40" fill="#f8fafc"/>
+  <ellipse cx="450" cy="516" rx="182" ry="40" fill="#dbeafe"/>
+  <rect x="272" y="270" width="356" height="190" rx="96" fill="#e5e7eb"/>
+  <rect x="340" y="158" width="66" height="250" rx="34" fill="#ffffff"/>
+  <rect x="494" y="158" width="66" height="250" rx="34" fill="#ffffff"/>
+  <circle cx="372" cy="252" r="20" fill="#d1d5db"/>
+  <circle cx="526" cy="252" r="20" fill="#d1d5db"/>
+  <text x="92" y="110" fill="#111827" font-size="48" font-family="Georgia, serif" font-weight="700">AirPods Pro</text>
+  <text x="92" y="160" fill="#6b7280" font-size="26" font-family="Georgia, serif">Bright white earbuds with charging case silhouette</text>
+</svg>

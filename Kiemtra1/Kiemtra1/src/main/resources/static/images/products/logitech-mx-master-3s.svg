@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <rect width="900" height="700" rx="40" fill="#f8fafc"/>
+  <ellipse cx="450" cy="520" rx="214" ry="44" fill="#e2e8f0"/>
+  <path d="M306 416c-48-44-62-98-42-160 22-66 80-114 160-114 130 0 228 90 228 208 0 94-84 166-184 166-64 0-122-26-162-100z" fill="#374151"/>
+  <path d="M430 178c20 8 38 24 44 54 8 38-14 66-52 66-28 0-48-12-64-34 6-48 32-78 72-86z" fill="#4b5563"/>
+  <rect x="454" y="198" width="24" height="92" rx="12" fill="#9ca3af"/>
+  <circle cx="506" cy="280" r="18" fill="#6b7280"/>
+  <text x="64" y="108" fill="#111827" font-size="42" font-family="Georgia, serif" font-weight="700">Logitech MX Master 3S</text>
+  <text x="64" y="158" fill="#6b7280" font-size="26" font-family="Georgia, serif">Ergonomic dark mouse with thumb curve</text>
+</svg>

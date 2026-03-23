@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Product placeholder</title>
+  <desc id="desc">Fallback illustration for product image</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8ee"/>
+      <stop offset="100%" stop-color="#f1dcc2"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#bg)"/>
+  <circle cx="140" cy="120" r="80" fill="#ffffff" opacity="0.4"/>
+  <circle cx="690" cy="100" r="56" fill="#ffffff" opacity="0.32"/>
+  <rect x="170" y="125" width="460" height="300" rx="34" fill="url(#card)"/>
+  <rect x="222" y="180" width="356" height="190" rx="24" fill="#fffaf5" opacity="0.92"/>
+  <rect x="255" y="214" width="290" height="18" rx="9" fill="#f0c58a"/>
+  <rect x="255" y="252" width="210" height="18" rx="9" fill="#f3d7ad"/>
+  <rect x="255" y="312" width="144" height="14" rx="7" fill="#f0c58a"/>
+  <rect x="170" y="463" width="220" height="26" rx="13" fill="#b45309" opacity="0.9"/>
+  <rect x="170" y="503" width="150" height="16" rx="8" fill="#d6a566"/>
+  <text x="170" y="84" fill="#92400e" font-family="Georgia, serif" font-size="42" font-weight="700">Product Image</text>
+</svg>

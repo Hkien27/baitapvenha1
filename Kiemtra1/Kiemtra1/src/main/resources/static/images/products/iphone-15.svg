@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="700" rx="40" fill="url(#bg)"/>
+  <circle cx="130" cy="130" r="84" fill="#ffffff" opacity="0.55"/>
+  <rect x="330" y="70" width="240" height="540" rx="46" fill="#1f2937"/>
+  <rect x="348" y="88" width="204" height="504" rx="34" fill="url(#screen)"/>
+  <path d="M348 228c46-44 74-66 112-66 48 0 78 30 92 78-30 24-58 36-92 36-42 0-74-14-112-48z" fill="#f8fafc" opacity="0.28"/>
+  <circle cx="404" cy="170" r="28" fill="#dbeafe"/>
+  <circle cx="496" cy="170" r="28" fill="#bfdbfe"/>
+  <circle cx="450" cy="226" r="30" fill="#93c5fd"/>
+  <rect x="414" y="104" width="72" height="12" rx="6" fill="#111827"/>
+  <circle cx="450" cy="128" r="6" fill="#111827"/>
+  <text x="74" y="110" fill="#111827" font-size="48" font-family="Georgia, serif" font-weight="700">iPhone 15</text>
+  <text x="74" y="160" fill="#6b7280" font-size="26" font-family="Georgia, serif">Apple smartphone with refined camera layout</text>
+</svg>

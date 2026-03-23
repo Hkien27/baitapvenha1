@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#ffedd5"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="700" rx="40" fill="url(#bg)"/>
+  <rect x="324" y="74" width="252" height="538" rx="48" fill="#7c2d12"/>
+  <rect x="342" y="92" width="216" height="502" rx="34" fill="#fdba74"/>
+  <rect x="374" y="150" width="152" height="152" rx="34" fill="#ea580c"/>
+  <circle cx="414" cy="192" r="22" fill="#fff7ed"/>
+  <circle cx="486" cy="192" r="22" fill="#ffedd5"/>
+  <circle cx="450" cy="248" r="22" fill="#fed7aa"/>
+  <path d="M342 392c58-36 118-54 180-54 10 0 22 2 36 4v252H342z" fill="#fb923c" opacity="0.32"/>
+  <text x="82" y="112" fill="#9a3412" font-size="48" font-family="Georgia, serif" font-weight="700">Xiaomi 14</text>
+  <text x="82" y="164" fill="#c2410c" font-size="26" font-family="Georgia, serif">Warm orange style with square Leica-inspired camera</text>
+</svg>
